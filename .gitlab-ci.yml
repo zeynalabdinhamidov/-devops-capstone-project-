@@ -13,9 +13,9 @@ api:build-push:
   rules:
     - changes:
         - api/Dockerfile
-  image: docker
+  image: docker:24.0.5
   services:
-    - docker-dind
+    - docker:24.0.5-dind
   script:
     - docker build ./api/ -t $DOCKER_USERNAME/devops-qr-code-api:$IMAGE_VERSION
     - docker login -u $DOCKER_USERNAME -p $DOCKER_HUB_TOKEN
@@ -26,9 +26,9 @@ frontend:build-push:
   rules:
     - changes:
         - front-end-nextjs/Dockerfile
-  image: docker
+  image: docker:24.0.5
   services:
-    - docker-dind
+    - docker:24.0.5-dind
   script:
     - docker build ./front-end-nextjs/ -t $DOCKER_USERNAME/devops-qr-code-frontend:$IMAGE_VERSION
     - docker login -u $DOCKER_USERNAME -p $DOCKER_HUB_TOKEN

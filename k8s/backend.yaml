@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: qr-api
-        image: zeynalabdin/devops-qr-code-backend:latest
+        image: zeynalabdin/devops-qr-code-api:latest
         ports:
         - containerPort: 80
 ---

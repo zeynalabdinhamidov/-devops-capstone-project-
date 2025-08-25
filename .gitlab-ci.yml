@@ -3,10 +3,14 @@ workflow:
 
 stages:
   - containerization
+  - deploy
 
 variables:
   DOCKER_USERNAME: zeynalabdin
   IMAGE_VERSION: latest
+  API_IMAGE: devops-qr-code-api
+  FRONT_IMAGE: devops-qr-code-frontend
+  DOCKER_TLS_CERTDIR: ""
 
 api:build-push:
   stage: containerization
@@ -17,9 +21,9 @@ api:build-push:
   services:
     - docker:24.0.5-dind
   script:
-    - docker build ./api/ -t $DOCKER_USERNAME/devops-qr-code-api:$IMAGE_VERSION
-    - docker login -u $DOCKER_USERNAME -p $DOCKER_HUB_TOKEN
-    - docker push $DOCKER_USERNAME/devops-qr-code-api:$IMAGE_VERSION
+    - echo "$DOCKER_HUB_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - docker build ./api/ -t $DOCKER_USERNAME/$API_IMAGE:$IMAGE_VERSION
+    - docker push $DOCKER_USERNAME/$API_IMAGE:$IMAGE_VERSION
 
 frontend:build-push:
   stage: containerization
@@ -28,8 +32,27 @@ frontend:build-push:
         - front-end-nextjs/Dockerfile
   image: docker:24.0.5
   services:
-    - docker:24.0.5-dind
+    - name: docker:24.0.5-dind
   script:
-    - docker build ./front-end-nextjs/ -t $DOCKER_USERNAME/devops-qr-code-frontend:$IMAGE_VERSION
-    - docker login -u $DOCKER_USERNAME -p $DOCKER_HUB_TOKEN
-    - docker push $DOCKER_USERNAME/devops-qr-code-frontend:$IMAGE_VERSION
+    - echo "$DOCKER_HUB_TOKEN" | docker login -u "$DOCKER_USERNAME" --password-stdin
+    - docker build ./front-end-nextjs/ -t $DOCKER_USERNAME/$FRONT_IMAGE:$IMAGE_VERSION
+    - docker push $DOCKER_USERNAME/$FRONT_IMAGE:$IMAGE_VERSION
+
+deploy:eks:
+  stage: deploy
+  image: bitnami/kubectl:1.30
+  needs: ["api:build-push", "frontend:build-push"]
+  before_script:
+    - echo "$KUBECONFIG_DATA" | base64 -d > kubeconfig
+    - export KUBECONFIG=$CI_PROJECT_DIR/kubeconfig
+    - kubectl version --client
+  script:
+    - kubectl apply -f k8s/
+    - kubectl rollout status deploy/qr-api || true
+    - kubectl rollout status deploy/qr-frontend || true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+      changes:
+        - k8s/backend.yaml
+        - k8s/frontend.yaml

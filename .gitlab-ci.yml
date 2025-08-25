@@ -41,7 +41,6 @@ frontend:build-push:
 deploy:eks:
   stage: deploy
   image: bitnami/kubectl:1.30
-  needs: ["api:build-push", "frontend:build-push"]
   before_script:
     - echo "$KUBECONFIG_DATA" | base64 -d > kubeconfig
     - export KUBECONFIG=$CI_PROJECT_DIR/kubeconfig

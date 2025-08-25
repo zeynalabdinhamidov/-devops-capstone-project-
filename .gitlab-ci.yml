@@ -40,8 +40,9 @@ frontend:build-push:
 
 deploy:eks:
   stage: deploy
-  image: bitnami/kubectl:1.30
+  image: alpine:3.19
   before_script:
+    - apk add --no-cache kubectl
     - echo "$KUBECONFIG_DATA" | base64 -d > kubeconfig
     - export KUBECONFIG=$CI_PROJECT_DIR/kubeconfig
     - kubectl version --client

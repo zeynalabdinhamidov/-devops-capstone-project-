@@ -39,7 +39,7 @@ The GitLab pipeline automates:
 - `build & push` of both API and Frontend images
 - `manual deploy` step that applies Kubernetes manifests to EKS
 
-![GitLab Pipeline Success](screenshots/gitlab_pipeline_success.png)
+![GitLab Pipeline Success](./screenshots/gitlab_pipeline_success.png)
 
 > Pipeline definition is in [`.gitlab-ci.yml`](./.gitlab-ci.yml).  
 > Pipelines run on **GitLab**; if you’re viewing this on GitHub, see the GitLab link below.
@@ -54,22 +54,22 @@ Workloads deployed to **Amazon EKS**.
 kubectl get pods
 kubectl get svc
 ```
-![EKS Cluster](screenshots/eks_cluster.png)
-![Kubernetes Pods](screenshots/k8s_pods.png)
-![Kubernetes Services](screenshots/k8s_services.png)
+![EKS Cluster](./screenshots/eks_cluster.png)
+![Kubernetes Pods](./screenshots/k8s_pods.png)
+![Kubernetes Services](./screenshots/k8s_services.png)
 
 ## 🌐 Application Demo
 Frontend served via AWS LoadBalancer Service.
 1. Enter a URL
 2. Get a QR code hosted on S3
-![Application Test](screenshots/app_test.png)
-![S3 Bucket with QR Codes](screenshots/s3_qr_codes.png)
+![Application Test](./screenshots/app_test.png)
+![S3 Bucket with QR Codes](./screenshots/s3_qr_codes.png)
 
 ## 📊 Monitoring
 Cluster-level metrics collected by Prometheus and visualized in Grafana.
 
-![Monitoring Pods](screenshots/monitoring_pods.png)
-![Grafan Dashboard](screenshots/grafana_dashboard.png)
+![Monitoring Pods](./screenshots/monitoring_pods.png)
+![Grafan Dashboard](./screenshots/grafana_dashboard.png)
 
 ## 🛠️ Tech Stack
 

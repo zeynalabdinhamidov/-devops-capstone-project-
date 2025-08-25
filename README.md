@@ -1,50 +1,98 @@
-# devops-qr-code
+# 🚀 DevOps QR Code Generator
 
-This is the sample application for the DevOps Capstone Project.
-It generates QR Codes for the provided URL, the front-end is in NextJS and the API is written in Python using FastAPI.
+A **DevOps-capstone project** that deploys a full-stack QR Code Generator application on **AWS EKS**, automated with **GitLab CI/CD**, containerized with **Docker**, and monitored using **Prometheus + Grafana**.
 
-## Application
+---
 
-**Front-End** - A web application where users can submit URLs.
+## 📖 Table of Contents
+- [Project Overview](#project-overview)
+- [Architecture](#architecture)
+- [CI/CD Pipeline](#cicd-pipeline)
+- [Kubernetes Deployment](#kubernetes-deployment)
+- [Application Demo](#application-demo)
+- [Monitoring](#monitoring)
+- [Tech Stack](#tech-stack)
+- [How to Run](#how-to-run)
+- [Acknowledgements](#acknowledgements)
 
-**API**: API that receives URLs and generates QR codes. The API stores the QR codes in cloud storage(AWS S3 Bucket).
+---
 
-## Running locally
+## 📝 Project Overview
+This project demonstrates a **DevOps workflow** for taking a sample web application (QR code generator) and:
+1. **Containerizing** the API and Frontend into Docker images
+2. **Automating builds & deployments** with GitLab CI/CD
+3. **Deploying to Amazon EKS** using Kubernetes manifests
+4. **Storing QR codes in AWS S3**
+5. **Monitoring the cluster** with Prometheus & Grafana
 
-### API
+---
 
-The API code exists in the `api` directory. You can run the API server locally:
+**Flow**:
+- User → Frontend (Next.js) → API (FastAPI) → S3 bucket (QR code storage)
+- CI/CD builds Docker images → pushes to Docker Hub → deploys to EKS
+- Prometheus scrapes metrics → Grafana visualizes dashboards
 
-- Clone this repo
-- Make sure you are in the `api` directory
-- Create a virtualenv by typing in the following command: `python -m venv .venv`
-- Install the required packages: `pip install -r requirements.txt`
-- Create a `.env` file, and add you AWS Access and Secret key, check  `.env.example`
-- Also, change the BUCKET_NAME to your S3 bucket name in `main.py`
-- Run the API server: `uvicorn main:app --reload`
-- Your API Server should be running on port `http://localhost:8000`
+---
 
-### Front-end
+## 🔄 CI/CD Pipeline
+The GitLab pipeline automates:
+- `build & push` of both API and Frontend images
+- `manual deploy` step that applies Kubernetes manifests to EKS
 
-The front-end code exits in the `front-end-nextjs` directory. You can run the front-end server locally:
+![GitLab Pipeline Success](screenshots/gitlab_pipeline_success.png)
 
-- Clone this repo
-- Make sure you are in the `front-end-nextjs` directory
-- Install the dependencies: `npm install`
-- Run the NextJS Server: `npm run dev`
-- Your Front-end Server should be running on `http://localhost:3000`
+> Pipeline definition is in [`.gitlab-ci.yml`](./.gitlab-ci.yml).  
+> Pipelines run on **GitLab**; if you’re viewing this on GitHub, see the GitLab link below.
+![GitLab Repo](https://gitlab.com/zeynalabdin.hamidov/devops-qr-code-project.git)
 
+---
 
-## Goal
+## ☸️ Kubernetes Deployment
+Workloads deployed to **Amazon EKS**.
 
-The goal is to get hands-on with DevOps practices like Containerization, CICD and monitoring.
+```bash
+kubectl get pods
+kubectl get svc
+```
+![EKS Cluster](screenshots/eks_cluster.png)
+![Kubernetes Pods](screenshots/k8s_pods.png)
+![Kubernetes Services](screenshots/k8s_services.png)
 
-Look at the capstone project for more detials.
+## 🌐 Application Demo
+Frontend served via AWS LoadBalancer Service.
+1. Enter a URL
+2. Get a QR code hosted on S3
+![Application Test](screenshots/app_test.png)
+![S3 Bucket with QR Codes](screenshots/s3_qr_codes.png)
 
-## Author
+## 📊 Monitoring
+Cluster-level metrics collected by Prometheus and visualized in Grafana.
 
-[Rishab Kumar](https://github.com/rishabkumar7)
+![Monitoring Pods](screenshots/monitoring_pods.png)
+![Grafan Dashboard](screenshots/grafana_dashboard.png)
 
-## License
+## 🛠️ Tech Stack
 
-[MIT](./LICENSE)
+1. CI/CD → GitLab
+2. Containers → Docker
+3. Cloud → AWS EKS + S3
+4. Monitoring → Prometheus + Grafana
+5. Backend → FastAPI (Python)
+6. Frontend → Next.js (Node.js)
+
+## ▶️ How to Run
+
+1. Fork/clone this repo
+2. Run "terraform apply" inside infrastructure folder to deploy EKS
+3. Set GitLab CI/CD variables:
+    DOCKER_HUB_TOKEN, DOCKER_USERNAME
+    AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION
+4. Push changes → GitLab builds & pushes Docker images
+5. Manually trigger the Deploy job → applies manifests to EKS
+
+## 🙏 Acknowledgements
+This project was inspired by [Original Repo](https://github.com/rishabkumar7/devops-qr-code.git)
+The base source code was adapted from Rishab Kumar's work, with modifications in:
+1. Dockerization & manifests
+2. CI/CD pipeline setup
+3. Monitoring integration (Prometheus + Grafana)

@@ -41,7 +41,7 @@ frontend:build-push:
 deploy:eks:
   stage: deploy
   image:
-    name: amazon/aws-cli:2
+    name: amazon/aws-cli:latest
     entrypoint: [""]
   variables:
     AWS_DEFAULT_REGION: "eu-north-1"
